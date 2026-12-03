@@ -12,6 +12,7 @@ export interface CourseItem {
   level: string;
   rating: string;
   summary: string;
+  href: string;
 }
 
 const COURSES: CourseItem[] = [
@@ -24,6 +25,7 @@ const COURSES: CourseItem[] = [
     rating: "4.9",
     summary:
       "Master Python, statistics, machine learning, SQL, and end-to-end predictive modeling with live mentor guidance.",
+    href: "https://www.learningsaint.com/data-science",
   },
   {
     id: "data-business-analytics",
@@ -34,6 +36,7 @@ const COURSES: CourseItem[] = [
     rating: "4.8",
     summary:
       "Turn raw business data into executive dashboards and decisions using Excel, SQL, Power BI, and analytics workflows.",
+    href: "https://www.learningsaint.com/data-and-business-analytics",
   },
   {
     id: "internship-data-science",
@@ -44,6 +47,7 @@ const COURSES: CourseItem[] = [
     rating: "4.9",
     summary:
       "Gain practical industry experience working on live datasets, model evaluation, and real-world project deliverables.",
+    href: "https://www.learningsaint.com/internship-in-data-science",
   },
   {
     id: "pgp-generative-ai",
@@ -54,6 +58,7 @@ const COURSES: CourseItem[] = [
     rating: "4.9",
     summary:
       "Build production LLM applications, RAG architectures, fine-tuned models, and evaluation pipelines.",
+    href: "https://www.learningsaint.com/internship-in-data-science",
   },
   {
     id: "certified-agentic-ai",
@@ -64,6 +69,7 @@ const COURSES: CourseItem[] = [
     rating: "4.9",
     summary:
       "Design autonomous tool-calling agents, multi-agent orchestration, memory workflows, and automated business systems.",
+    href: "https://www.learningsaint.com/agentic-ai-program",
   },
   {
     id: "waypoint-ai-ml",
@@ -74,6 +80,7 @@ const COURSES: CourseItem[] = [
     rating: "4.8",
     summary:
       "Comprehensive AI and machine learning curriculum covering deep learning, NLP, model deployment, and MLOps.",
+    href: "https://www.learningsaint.com/post-graduate-certificate-in-ai-ml",
   },
   {
     id: "pgp-cyber-security",
@@ -84,6 +91,7 @@ const COURSES: CourseItem[] = [
     rating: "4.9",
     summary:
       "Master network defense, cloud security, SIEM operations, ethical hacking, and incident response in live labs.",
+    href: "https://www.learningsaint.com/pgp-in-cyber-security",
   },
   {
     id: "professional-cyber-security",
@@ -94,6 +102,7 @@ const COURSES: CourseItem[] = [
     rating: "4.8",
     summary:
       "Build job-ready offensive and defensive security skills covering vulnerability assessment, threat hunting, and SOC workflows.",
+    href: "https://www.learningsaint.com/professional-in-cyber-security",
   },
 ];
 
@@ -184,12 +193,9 @@ export function CoursesSection() {
                   <span>{course.level}</span>
                 </div>
                 <a
-                  href="#contact"
-                  onClick={() => {
-                    window.dispatchEvent(
-                      new CustomEvent("select-course", { detail: course.title }),
-                    );
-                  }}
+                  href={course.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#f59e0b] hover:text-zinc-950"
                 >
                   Enroll Now
